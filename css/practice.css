@@ -1,0 +1,213 @@
+/* 1. 박스 모델 초기화 */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #f1f5f9;
+  font-family: "Malgun Gothic", "Apple Gothic", sans-serif;
+  color: #1e293b;
+  line-height: 1.6;
+}
+
+/* 2. 전체 네임카드 컨테이너 (박스 모델 적용) */
+.page {
+  width: min(100%, 960px);
+  margin: 24px auto;
+  padding: 24px;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
+
+/* 3. 헤더 및 내비게이션 (Flexbox 가로 정렬) */
+.page-header {
+  text-align: center;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.page-header h1 {
+  margin: 0 0 8px 0;
+  color: #0f172a;
+}
+
+.subtitle {
+  margin: 0 0 16px 0;
+  color: #475569;
+}
+
+.subtitle mark {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+nav ul {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* 자손 선택자 & 가상 클래스(:hover) */
+nav a {
+  display: inline-block;
+  padding: 6px 14px;
+  background-color: #eff6ff;
+  color: #1d64b0;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+nav a:hover {
+  background-color: #1d64b0;
+  color: #ffffff;
+}
+
+/* 4. 메인 콘텐츠 영역 (CSS Grid 2열 레이아웃) */
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    "info about"
+    "interest hobby"
+    "pets contact";
+  gap: 16px;
+}
+
+#information {
+  grid-area: info;
+}
+#about {
+  grid-area: about;
+}
+#interest {
+  grid-area: interest;
+}
+#hobby {
+  grid-area: hobby;
+}
+#pets {
+  grid-area: pets;
+}
+#contact {
+  grid-area: contact;
+}
+
+/* 직계 자식 선택자(*)로 모든 섹션 카드 공통 스타일 적용 */
+.card-grid > section {
+  background-color: #f8fafc;
+  padding: 20px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+}
+
+.card-grid h2 {
+  margin-top: 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #cbd5e1;
+  color: #1d64b0;
+  font-size: 1.2rem;
+}
+
+/* 이미지 스타일 */
+.profile-img,
+.pet-img {
+  width: 100%;
+  max-width: 240px;
+  display: block;
+  margin: 0 auto 12px auto;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+}
+
+.info-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.info-list li {
+  margin-bottom: 6px;
+}
+
+/* 좌우명 인용구 */
+.motto {
+  margin: 16px 0 0 0;
+  padding: 12px;
+  background-color: #eff6ff;
+  border-left: 4px solid #1d64b0;
+  border-radius: 6px;
+  font-style: italic;
+}
+
+.motto span {
+  display: block;
+  margin-top: 4px;
+  font-style: normal;
+  font-size: 0.9rem;
+  color: #475569;
+}
+
+/* 취미 내부 카드 (Flexbox 세로/반응형 배치) */
+.hobby-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hobby-card {
+  background-color: #ffffff;
+  padding: 12px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.hobby-card h3 {
+  margin: 0 0 6px 0;
+  font-size: 1rem;
+  color: #0f172a;
+}
+
+.hobby-card p,
+.hobby-card ol {
+  margin: 4px 0;
+}
+
+.tmi {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: #15803d;
+}
+
+/* 연락처 링크 */
+.contact-box {
+  font-style: normal;
+}
+
+.contact-box a {
+  color: #1d64b0;
+  text-decoration: none;
+}
+
+.contact-box a:hover {
+  text-decoration: underline;
+}
+
+/* 5. 푸터 */
+.page-footer {
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid #e2e8f0;
+  text-align: center;
+  color: #64748b;
+}
